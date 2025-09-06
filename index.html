@@ -178,7 +178,8 @@
       const prizeBox = document.getElementById("prizeBox");
       const giftListEl = document.getElementById("giftList");
 
-      let alreadyPlayed = false;
+      let alreadyPlayed = localStorage.getItem("blindBoxPlayed") === "true";
+      let savedPrize = localStorage.getItem("blindBoxPrize");
 
       giftsArr.forEach((gift, i) => {
         const item = document.createElement("div");
@@ -186,6 +187,14 @@
         item.textContent = i + 1 + ". " + gift;
         giftListEl.appendChild(item);
       });
+
+      if (alreadyPlayed && savedPrize) {
+        blindBox.classList.add("open");
+        resultText.textContent = `🎉 مبروك! جائزتك: ${savedPrize}`;
+        prizeBox.textContent = `🎁 ${savedPrize}`;
+        prizeBox.style.display = "block";
+        openBtn.disabled = true;
+      }
 
       function openBox() {
         if (alreadyPlayed) return;
@@ -195,6 +204,10 @@
         resultText.textContent = `🎉 مبروك! جائزتك: ${prize}`;
         prizeBox.textContent = `🎁 ${prize}`;
         prizeBox.style.display = "block";
+
+        localStorage.setItem("blindBoxPlayed", "true");
+        localStorage.setItem("blindBoxPrize", prize);
+
         alreadyPlayed = true;
         openBtn.disabled = true;
       }
